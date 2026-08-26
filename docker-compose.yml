@@ -1,10 +1,15 @@
+version: '3.8'
+
 services:
+  # PostgreSQL Database with pgvector extension
   db:
-    image: pgvector/pgvector:pg17
+    image: pgvector/pgvector:pg17-latest
+    container_name: ai_support_db
     environment:
       POSTGRES_DB: ai_support
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
+      POSTGRES_INITDB_ARGS: "-c shared_preload_libraries=vector"
     ports:
       - "5432:5432"
     volumes:
@@ -15,20 +20,83 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+    networks:
+      - ai_support_network
+    restart: unless-stopped
 
+  # Redis for caching and job queues
+  redis:
+    image: redis:7-alpine
+    container_name: ai_support_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - ai_support_network
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+
+  # NestJS API Server
   api:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai_support_api
     ports:
       - "3000:3000"
     environment:
+      NODE_ENV: development
       PORT: 3000
       DATABASE_URL: postgresql://postgres:postgres@db:5432/ai_support
-      OPENAI_API_KEY: ${OPENAI_API_KEY:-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}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
       OPENAI_CHAT_MODEL: ${OPENAI_CHAT_MODEL:-gpt-4o-mini}
       OPENAI_EMBEDDING_MODEL: ${OPENAI_EMBEDDING_MODEL:-text-embedding-3-small}
     depends_on:
       db:
         condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./src:/app/src
+      - ./node_modules:/app/node_modules
+    networks:
+      - ai_support_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # pgAdmin for database management
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: ai_support_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - db
+    networks:
+      - ai_support_network
+    restart: unless-stopped
 
 volumes:
   postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+
+networks:
+  ai_support_network:
+    driver: bridge
