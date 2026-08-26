@@ -23,7 +23,7 @@ services:
     environment:
       PORT: 3000
       DATABASE_URL: postgresql://postgres:postgres@db:5432/ai_support
-      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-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}
       OPENAI_CHAT_MODEL: ${OPENAI_CHAT_MODEL:-gpt-4o-mini}
       OPENAI_EMBEDDING_MODEL: ${OPENAI_EMBEDDING_MODEL:-text-embedding-3-small}
     depends_on:
