@@ -1,150 +1,530 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# 🤖 AI-Supported Backend Platform
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A production-oriented backend system built with **NestJS and TypeScript**, designed to support AI-powered applications, asynchronous processing, real-time communication, third-party integrations, and scalable data management.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+The project combines a modern backend architecture with **AI/RAG capabilities**, background job processing, vector search, and real-time APIs to create a foundation for intelligent and scalable applications.
 
-## Description
+---
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## 🚀 Features
 
-## Project setup
+* 🤖 **AI-powered features** and intelligent backend workflows
+* 🧠 **RAG (Retrieval-Augmented Generation)** architecture
+* 🔎 **Vector similarity search** using PostgreSQL + pgvector
+* ⚡ **RESTful APIs** with NestJS
+* 🔌 **WebSocket gateways** for real-time communication
+* 📨 **Asynchronous background jobs** using BullMQ
+* 🧵 **Redis-based job queues and caching**
+* 🗄️ **PostgreSQL database** with Prisma ORM
+* 🔐 Authentication and authorization
+* 🌐 Third-party API integrations
+* 📩 Multi-channel messaging architecture
+* 📊 Structured logging and error handling
+* 🧩 Modular and scalable backend architecture
+* 🐳 Docker-ready development environment
 
-```bash
-$ npm install
+---
+
+## 🏗️ Architecture
+
+```text
+                         ┌─────────────────────┐
+                         │      Client Apps    │
+                         │ Web / Mobile / API  │
+                         └──────────┬──────────┘
+                                    │
+                                    ▼
+                         ┌─────────────────────┐
+                         │     NestJS API      │
+                         │ REST + WebSockets   │
+                         └──────────┬──────────┘
+                                    │
+              ┌─────────────────────┼─────────────────────┐
+              │                     │                     │
+              ▼                     ▼                     ▼
+       ┌─────────────┐      ┌──────────────┐      ┌─────────────┐
+       │ PostgreSQL  │      │    Redis     │      │ AI / RAG    │
+       │ + pgvector  │      │ + BullMQ     │      │ Services    │
+       └─────────────┘      └──────┬───────┘      └──────┬──────┘
+                                    │                     │
+                                    ▼                     ▼
+                            ┌──────────────┐      ┌──────────────┐
+                            │ Background   │      │ Embeddings / │
+                            │ Workers      │      │ LLM Pipeline │
+                            └──────────────┘      └──────────────┘
 ```
 
-## Database and RAG setup
+---
 
-Copy `.env.example` to `.env` and add an OpenAI API key. The default `DATABASE_URL` connects to the local Docker database. The schema creates the `conversations`, `messages`, and `knowledge_chunks` tables automatically.
+## 🛠️ Tech Stack
 
-### Run with Docker
+### Backend
 
-Install Docker Desktop, copy `.env.example` to `.env`, and set `OPENAI_API_KEY`. Then start the API and pgvector database:
+* **Node.js**
+* **TypeScript**
+* **NestJS**
+* REST API
+* WebSockets
 
-```bash
-docker compose up --build
+### Database
+
+* **PostgreSQL**
+* **Prisma ORM**
+* **pgvector**
+
+### AI
+
+* Large Language Models (LLMs)
+* Retrieval-Augmented Generation (RAG)
+* Embeddings
+* Vector similarity search
+* AI-powered workflows
+
+### Infrastructure
+
+* **Redis**
+* **BullMQ**
+* Docker
+* Environment-based configuration
+
+### Integrations
+
+The architecture is designed to support integrations such as:
+
+* WhatsApp
+* Telegram
+* Instagram
+* LINE
+* Email via IMAP/SMTP
+* Google APIs
+* Firebase
+* Stripe
+* Other REST-based third-party APIs
+
+---
+
+## 📂 Project Structure
+
+```text
+src/
+├── auth/
+│   ├── auth.controller.ts
+│   ├── auth.service.ts
+│   └── guards/
+│
+├── users/
+│   ├── users.controller.ts
+│   ├── users.service.ts
+│   └── dto/
+│
+├── ai/
+│   ├── ai.service.ts
+│   ├── embeddings/
+│   ├── rag/
+│   └── prompts/
+│
+├── conversations/
+│   ├── conversations.controller.ts
+│   ├── conversations.service.ts
+│   └── gateways/
+│
+├── messaging/
+│   ├── whatsapp/
+│   ├── telegram/
+│   ├── instagram/
+│   ├── line/
+│   └── email/
+│
+├── jobs/
+│   ├── processors/
+│   └── queues/
+│
+├── prisma/
+│   └── prisma.service.ts
+│
+├── common/
+│   ├── guards/
+│   ├── interceptors/
+│   ├── filters/
+│   └── decorators/
+│
+└── main.ts
 ```
 
-The API is available at `http://localhost:3000`. The database schema is applied automatically the first time the database volume is created. To remove the database and recreate it from scratch, run `docker compose down -v`.
+> The structure can be adjusted according to the actual modules implemented in the project.
 
-Check the database connection:
+---
 
-```bash
-curl http://localhost:3000/health
+## 🧠 AI & RAG Pipeline
+
+The AI layer is designed around a Retrieval-Augmented Generation workflow.
+
+```text
+User Query
+    │
+    ▼
+Query Processing
+    │
+    ▼
+Generate Embedding
+    │
+    ▼
+Vector Search
+(PostgreSQL + pgvector)
+    │
+    ▼
+Retrieve Relevant Context
+    │
+    ▼
+Build Prompt
+    │
+    ▼
+LLM
+    │
+    ▼
+AI Response
 ```
 
-Create a conversation:
+This approach allows the system to retrieve relevant information from application data before generating an AI response.
 
-```bash
-curl -X POST http://localhost:3000/conversations \
-  -H "Content-Type: application/json" \
-  -d '{"customerName":"John"}'
+### Example Use Cases
+
+* AI customer support
+* Knowledge-base assistants
+* Intelligent search
+* Conversation analysis
+* Automated responses
+* Document-based question answering
+* AI-powered messaging
+* Context-aware chat systems
+
+---
+
+## ⚡ Background Processing
+
+Long-running and resource-intensive operations are handled asynchronously using **BullMQ and Redis**.
+
+Example workflow:
+
+```text
+API Request
+    │
+    ▼
+Create Job
+    │
+    ▼
+Redis / BullMQ
+    │
+    ▼
+Background Worker
+    │
+    ├── Generate Embeddings
+    ├── Process Messages
+    ├── Call External APIs
+    ├── Run AI Tasks
+    └── Send Notifications
 ```
 
-Index a support document:
+This keeps API responses fast while allowing heavy operations to run independently.
 
-```bash
-curl -X POST http://localhost:3000/knowledge/documents \
-  -H "Content-Type: application/json" \
-  -d '{"title":"Shipping FAQ","content":"Orders usually arrive within 3 to 5 business days.","source":"shipping-faq.md"}'
+---
+
+## 🔌 API
+
+The backend exposes REST APIs for application functionality and WebSocket endpoints for real-time communication.
+
+Example API structure:
+
+```text
+/api/v1/auth
+/api/v1/users
+/api/v1/conversations
+/api/v1/messages
+/api/v1/ai
+/api/v1/knowledge
+/api/v1/integrations
 ```
 
-Ask a grounded customer-support question:
+Example request:
 
-```bash
-curl -X POST http://localhost:3000/conversations/1/messages \
-  -H "Content-Type: application/json" \
-  -d '{"question":"How long does shipping take?"}'
+```http
+POST /api/v1/ai/chat
+Content-Type: application/json
+
+{
+  "message": "Explain our refund policy",
+  "conversationId": "conversation-id"
+}
 ```
 
-List persisted conversations and their latest questions:
+Example response:
 
-```bash
-curl http://localhost:3000/conversations
+```json
+{
+  "success": true,
+  "data": {
+    "message": "According to the available information, ..."
+  }
+}
 ```
 
-The response includes the generated answer and the retrieved source chunks. The assistant is instructed to say when the indexed documents do not contain enough information.
+---
 
-## Compile and run the project
+## 🔐 Environment Variables
 
-```bash
-# development
-$ npm run start
+Create a `.env` file:
 
-# watch mode
-$ npm run start:dev
+```env
+NODE_ENV=development
 
-# production mode
-$ npm run start:prod
+PORT=3000
+
+DATABASE_URL="postgresql://user:password@localhost:5432/ai_backend"
+
+REDIS_HOST=localhost
+REDIS_PORT=6379
+
+JWT_SECRET=your_jwt_secret
+
+AI_API_KEY=your_ai_api_key
 ```
 
-## Run tests
+Never commit your `.env` file.
 
-```bash
-# unit tests
-$ npm run test
+Add it to `.gitignore`:
 
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+```gitignore
+.env
+.env.local
+.env.production
+node_modules/
+dist/
 ```
 
-## Deployment
+---
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+## ⚙️ Installation
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+### 1. Clone the repository
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
+
+cd YOUR_REPOSITORY
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+### 2. Install dependencies
 
-## Resources
+Using npm:
 
-Check out a few resources that may come in handy when working with NestJS:
+```bash
+npm install
+```
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+Or using pnpm:
 
-## Support
+```bash
+pnpm install
+```
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+### 3. Configure environment variables
 
-## Stay in touch
+```bash
+cp .env.example .env
+```
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+Update the values inside `.env`.
 
-## License
+### 4. Run database migrations
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+```bash
+npx prisma migrate dev
+```
+
+Generate Prisma Client:
+
+```bash
+npx prisma generate
+```
+
+### 5. Start Redis
+
+If using Docker:
+
+```bash
+docker compose up -d redis
+```
+
+### 6. Start the application
+
+Development:
+
+```bash
+npm run start:dev
+```
+
+Production:
+
+```bash
+npm run build
+npm run start:prod
+```
+
+---
+
+## 🐳 Docker
+
+The project can be run using Docker for a consistent development environment.
+
+```bash
+docker compose up -d
+```
+
+Check running containers:
+
+```bash
+docker ps
+```
+
+Stop the environment:
+
+```bash
+docker compose down
+```
+
+---
+
+## 🧪 Testing
+
+Run unit tests:
+
+```bash
+npm run test
+```
+
+Run tests in watch mode:
+
+```bash
+npm run test:watch
+```
+
+Run end-to-end tests:
+
+```bash
+npm run test:e2e
+```
+
+Generate test coverage:
+
+```bash
+npm run test:cov
+```
+
+---
+
+## 📈 Scalability
+
+The architecture is designed with scalability in mind.
+
+### Horizontal Scaling
+
+NestJS application instances can be scaled independently behind a load balancer.
+
+### Async Processing
+
+BullMQ workers allow background workloads to be distributed across multiple worker instances.
+
+### Database Optimization
+
+PostgreSQL indexing, Prisma query optimization, connection management, and pgvector indexing can be used to improve performance.
+
+### Redis
+
+Redis can be used for:
+
+* Job queues
+* Caching
+* Temporary data
+* Rate limiting
+* Distributed coordination
+
+---
+
+## 🔒 Security
+
+Security considerations include:
+
+* JWT-based authentication
+* Role-based authorization
+* Input validation
+* Request sanitization
+* Rate limiting
+* Secure environment variables
+* Password hashing
+* API authentication
+* CORS configuration
+* Protection against common API vulnerabilities
+
+---
+
+## 🗺️ Roadmap
+
+* [x] NestJS backend architecture
+* [x] PostgreSQL integration
+* [x] Prisma ORM
+* [x] Redis integration
+* [x] Background job architecture
+* [x] AI service architecture
+* [x] RAG pipeline
+* [ ] Advanced vector search optimization
+* [ ] Multi-agent AI workflows
+* [ ] Advanced analytics
+* [ ] More messaging integrations
+* [ ] Automated AI evaluation
+* [ ] Production monitoring
+* [ ] CI/CD pipeline
+* [ ] Kubernetes deployment
+
+---
+
+## 🎯 Project Goals
+
+The primary goal of this project is to build a **production-ready AI backend architecture** capable of handling:
+
+* High-volume API requests
+* Real-time communication
+* AI-powered workflows
+* Large-scale asynchronous processing
+* Vector-based knowledge retrieval
+* Multiple external integrations
+* Scalable data processing
+
+The project focuses on combining **traditional backend engineering with modern AI infrastructure**.
+
+---
+
+## 👨‍💻 Author
+
+**Sifat**
+
+Backend Developer | AI & Backend Engineering
+
+Interested in:
+
+* Backend Engineering
+* AI/LLM Applications
+* RAG Systems
+* Distributed Systems
+* PostgreSQL
+* NestJS
+* Cloud Infrastructure
+
+---
+
+## ⭐ Support
+
+If you find this project useful, consider giving the repository a ⭐ on GitHub.
+
+```text
+Built with TypeScript + NestJS + PostgreSQL + Redis + AI
+```
